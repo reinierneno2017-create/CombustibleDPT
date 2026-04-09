@@ -26,25 +26,186 @@
             flex: 1;
         }
 
+        /* Login Overlay */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            max-width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .login-box button:hover {
+            background: #1e3c72;
+        }
+
+        .login-error {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
         /* Header */
         .header {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
             border-radius: 12px;
-            padding: 25px;
+            padding: 20px 25px;
             margin-bottom: 25px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         .header h1 {
-            font-size: 28px;
-            margin-bottom: 8px;
-            font-weight: 600;
+            font-size: 24px;
         }
 
         .header p {
-            font-size: 14px;
+            font-size: 12px;
             opacity: 0.9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .user-info span {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Month Indicator */
+        .month-indicator {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-left: 5px solid #2a5298;
+        }
+
+        .month-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .current-month {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .current-month span {
+            background: #2a5298;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+
+        .month-nav-btn {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .month-nav-btn:hover {
+            background: #1e3c72;
+        }
+
+        .month-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .month-selector input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .warning-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         /* Dashboard Cards */
@@ -60,13 +221,12 @@
             border-radius: 12px;
             padding: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
             border-top: 4px solid;
         }
 
         .card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         }
 
         .card h3 {
@@ -74,7 +234,6 @@
             font-size: 13px;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
             margin-bottom: 12px;
         }
 
@@ -91,12 +250,9 @@
         }
 
         .card.primary { border-top-color: #2a5298; }
-        .card.success { border-top-color: #28a745; }
-        .card.warning { border-top-color: #ffc107; }
-        .card.info { border-top-color: #17a2b8; }
         .card.b90 { border-top-color: #fd7e14; }
         .card.b83 { border-top-color: #20c997; }
-        .card.danger { border-top-color: #dc3545; }
+        .card.warning { border-top-color: #ffc107; }
 
         /* Tabs */
         .tabs {
@@ -122,7 +278,6 @@
         .tab-btn.active {
             background: #2a5298;
             color: white;
-            box-shadow: 0 4px 12px rgba(42,82,152,0.3);
         }
 
         .tab-btn:hover:not(.active) {
@@ -161,10 +316,6 @@
             margin-bottom: 0;
         }
 
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
         label {
             display: block;
             margin-bottom: 6px;
@@ -173,20 +324,18 @@
             font-size: 13px;
         }
 
-        input, select, textarea {
+        input, select {
             width: 100%;
             padding: 10px 12px;
             border: 1.5px solid #e2e8f0;
             border-radius: 8px;
             font-size: 14px;
             transition: all 0.2s;
-            background: white;
         }
 
-        input:focus, select:focus, textarea:focus {
+        input:focus, select:focus {
             outline: none;
             border-color: #2a5298;
-            box-shadow: 0 0 0 3px rgba(42,82,152,0.1);
         }
 
         button {
@@ -208,42 +357,27 @@
         .btn-danger {
             background: #dc3545;
         }
-
-        .btn-danger:hover {
-            background: #c82333;
-        }
+        .btn-danger:hover { background: #c82333; }
 
         .btn-success {
             background: #28a745;
         }
-
-        .btn-success:hover {
-            background: #218838;
-        }
+        .btn-success:hover { background: #218838; }
 
         .btn-secondary {
             background: #6c757d;
         }
-
-        .btn-secondary:hover {
-            background: #5a6268;
-        }
+        .btn-secondary:hover { background: #5a6268; }
 
         .btn-warning {
             background: #fd7e14;
         }
-
-        .btn-warning:hover {
-            background: #e96a0a;
-        }
+        .btn-warning:hover { background: #e96a0a; }
 
         .btn-info {
             background: #20c997;
         }
-
-        .btn-info:hover {
-            background: #1aa179;
-        }
+        .btn-info:hover { background: #1aa179; }
 
         /* Search box */
         .search-box {
@@ -251,12 +385,6 @@
             padding: 15px;
             background: #f8f9fa;
             border-radius: 10px;
-        }
-
-        .search-box input {
-            max-width: 400px;
-            display: inline-block;
-            margin-right: 10px;
         }
 
         /* Tables */
@@ -295,37 +423,8 @@
             font-weight: 500;
         }
 
-        .badge-active {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .badge-inactive {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
-        /* Report section */
-        .report-box {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 20px;
-        }
-
-        /* Footer */
-        .footer {
-            background: #1e2a3a;
-            color: #a0b0c0;
-            text-align: center;
-            padding: 20px;
-            font-size: 13px;
-            margin-top: 40px;
-        }
-
-        .footer span {
-            color: #ffd700;
-        }
+        .badge-active { background: #d4edda; color: #155724; }
+        .badge-inactive { background: #f8d7da; color: #721c24; }
 
         /* Liberacion section */
         .liberacion-box {
@@ -348,296 +447,364 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
-        /* Responsive */
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1500;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            max-width: 90%;
+        }
+
+        .footer {
+            background: #1e2a3a;
+            color: #a0b0c0;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+        .footer span { color: #ffd700; }
+
         @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            .tab-btn {
-                padding: 8px 16px;
-                font-size: 12px;
-            }
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-            .search-box input {
-                width: 100%;
-                margin-bottom: 10px;
-            }
+            .container { padding: 15px; }
+            .tab-btn { padding: 8px 16px; font-size: 12px; }
+            .header { flex-direction: column; text-align: center; gap: 10px; }
+            .month-indicator { flex-direction: column; text-align: center; }
+            .month-controls { justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🚛 Sistema de Control de Combustible</h1>
-            <p>Dirección Provincial de Transporte - Gestión Integral de Flota y Combustible</p>
-        </div>
-
-        <div class="dashboard">
-            <div class="card primary">
-                <h3>⛽ Total Combustible en Tarjetas</h3>
-                <div class="value" id="totalLitros">0</div>
-                <div class="sub">Litros disponibles</div>
-                <div class="value" id="totalDinero" style="font-size: 20px; margin-top: 8px;">$0.00</div>
-                <div class="sub">Valor en MN</div>
-            </div>
-            <div class="card b90">
-                <h3>🟠 Liberación B90 Disponible</h3>
-                <div class="value" id="liberacionB90Disponible">0</div>
-                <div class="sub">Litros disponibles - $16.40/L</div>
-                <div class="value" id="valorB90" style="font-size: 16px; margin-top: 5px;">$0.00</div>
-            </div>
-            <div class="card b83">
-                <h3>🟢 Liberación B83 Disponible</h3>
-                <div class="value" id="liberacionB83Disponible">0</div>
-                <div class="sub">Litros disponibles - $14.60/L</div>
-                <div class="value" id="valorB83" style="font-size: 16px; margin-top: 5px;">$0.00</div>
-            </div>
-            <div class="card warning">
-                <h3>📊 Consumido en el Mes</h3>
-                <div class="value" id="consumidoMes">0</div>
-                <div class="sub">Litros totales utilizados</div>
-            </div>
-        </div>
-
-        <!-- Sección de Liberación Manual -->
-        <div class="liberacion-box">
-            <h3 style="margin-bottom: 15px; color: #1e3c72;">📝 Registro de Liberación Mensual de Combustible</h3>
-            <div class="liberacion-grid">
-                <div class="liberacion-item">
-                    <label>🟠 Gasolina B90 - Liberación del Mes</label>
-                    <input type="number" id="liberarB90" step="0.01" placeholder="Cantidad en litros" style="margin: 10px 0;">
-                    <button onclick="registrarLiberacion('B90')" class="btn-warning" style="width: 100%;">Registrar Liberación B90</button>
-                    <div style="margin-top: 10px; font-size: 12px; color: #666;">Disponible actual: <span id="dispB90">0</span> L</div>
-                </div>
-                <div class="liberacion-item">
-                    <label>🟢 Gasolina B83 - Liberación del Mes</label>
-                    <input type="number" id="liberarB83" step="0.01" placeholder="Cantidad en litros" style="margin: 10px 0;">
-                    <button onclick="registrarLiberacion('B83')" class="btn-info" style="width: 100%;">Registrar Liberación B83</button>
-                    <div style="margin-top: 10px; font-size: 12px; color: #666;">Disponible actual: <span id="dispB83">0</span> L</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('carga')">⛽ Registrar Consumo</button>
-            <button class="tab-btn" onclick="showTab('recarga')">💸 Recargar Tarjetas</button>
-            <button class="tab-btn" onclick="showTab('tarjetas')">💳 Tarjetas y Medios</button>
-            <button class="tab-btn" onclick="showTab('movimientos')">📋 Historial</button>
-            <button class="tab-btn" onclick="showTab('reportes')">📊 Consultas y Reportes</button>
-        </div>
-
-        <!-- Panel Carga -->
-        <div id="carga" class="panel active">
-            <h2 style="margin-bottom: 20px;">Registrar Consumo de Combustible</h2>
-            <form id="consumoForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Seleccionar Tarjeta</label>
-                        <select id="tarjetaSelect" required>
-                            <option value="">-- Seleccione --</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Número de Comprobante</label>
-                        <input type="text" id="comprobante" placeholder="Ej: FAC-001" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Cantidad en Litros</label>
-                        <input type="number" id="litros" step="0.01" placeholder="0.00" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Saldo Actual (Litros)</label>
-                        <input type="text" id="saldoActual" readonly style="background:#f8f9fa;">
-                    </div>
-                </div>
-                <button type="submit">✅ Registrar Consumo</button>
-            </form>
-            <div id="mensaje" style="margin-top: 20px; padding: 12px; border-radius: 8px;"></div>
-        </div>
-
-        <!-- Panel Recarga de Tarjetas -->
-        <div id="recarga" class="panel">
-            <h2 style="margin-bottom: 20px;">💸 Recargar Tarjetas (Descuenta de Liberación Disponible)</h2>
-            <form id="recargaForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Seleccionar Tarjeta a Recargar</label>
-                        <select id="tarjetaRecargaSelect" required>
-                            <option value="">-- Seleccione --</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Tipo de Combustible de la Tarjeta</label>
-                        <input type="text" id="tipoCombustibleMostrar" readonly style="background:#f8f9fa;">
-                    </div>
-                    <div class="form-group">
-                        <label>Saldo Actual de la Tarjeta (Litros)</label>
-                        <input type="text" id="saldoActualRecarga" readonly style="background:#f8f9fa;">
-                    </div>
-                    <div class="form-group">
-                        <label>Cantidad a Recargar (Litros)</label>
-                        <input type="number" id="cantidadRecarga" step="0.01" placeholder="0.00" required>
-                    </div>
-                    <div class="form-group full-width">
-                        <label>Disponible en Liberación para este Combustible</label>
-                        <input type="text" id="liberacionDisponibleMostrar" readonly style="background:#d4edda; font-weight: bold;">
-                    </div>
-                </div>
-                <button type="submit" class="btn-success">➕ Recargar Tarjeta</button>
-            </form>
-            <div id="mensajeRecarga" style="margin-top: 20px; padding: 12px; border-radius: 8px;"></div>
-        </div>
-
-        <!-- Panel Tarjetas y Medios -->
-        <div id="tarjetas" class="panel">
-            <h2 style="margin-bottom: 20px;">Registrar Nueva Tarjeta con Medio Asignado</h2>
-            <form id="tarjetaForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>Código de Tarjeta *</label>
-                        <input type="text" id="codigoTarjeta" placeholder="Ej: TARJ-001" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Saldo Inicial (Litros) *</label>
-                        <input type="number" id="saldoInicial" step="0.01" placeholder="0.00" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Tipo de Combustible *</label>
-                        <select id="tipoCombustible" required>
-                            <option value="B90">Gasolina B90 ($16.40/L)</option>
-                            <option value="B83">Gasolina B83 ($14.60/L)</option>
-                            <option value="Diesel">Diesel ($13.99/L)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Matrícula del Medio *</label>
-                        <input type="text" id="matricula" placeholder="Ej: ABC-123" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Responsable (Nombre y Apellidos) *</label>
-                        <input type="text" id="responsable" placeholder="Ej: Juan Pérez García" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Medio de Transporte *</label>
-                        <input type="text" id="medioTransporte" placeholder="Ej: Ómnibus, Camión, Auto" required>
-                    </div>
-                    <div class="form-group full-width">
-                        <label>Habilitado</label>
-                        <select id="habilitado">
-                            <option value="true">Sí</option>
-                            <option value="false">No</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="submit">➕ Registrar Tarjeta y Medio</button>
-            </form>
-            
-            <div class="table-container">
-                <h3 style="margin: 25px 0 15px 0;">📋 Listado de Tarjetas y Medios Asignados</h3>
-                <table id="tarjetasTable">
-                    <thead>
-                        <tr><th>Código</th><th>Matrícula</th><th>Medio</th><th>Responsable</th><th>Combustible</th><th>Saldo (L)</th><th>Valor (MN)</th><th>Estado</th><th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Panel Movimientos con búsqueda -->
-        <div id="movimientos" class="panel">
-            <h2 style="margin-bottom: 20px;">Historial de Consumos y Recargas</h2>
-            <div class="search-box">
-                <label>🔍 Buscar por Tarjeta Específica:</label>
-                <select id="buscarTarjetaSelect" style="width: 300px; display: inline-block; margin-left: 10px;">
-                    <option value="">-- Todas las tarjetas --</option>
-                </select>
-                <button onclick="buscarMovimientosPorTarjeta()" style="margin-left: 10px;">Buscar</button>
-                <button onclick="limpiarBusquedaMovimientos()" class="btn-secondary" style="margin-left: 5px;">Mostrar Todos</button>
-            </div>
-            <div class="table-container">
-                <table id="movimientosTable">
-                    <thead>
-                        <tr><th>Fecha</th><th>Tipo</th><th>Tarjeta</th><th>Matrícula</th><th>Responsable</th><th>Combustible</th><th>Comprobante</th><th>Litros</th><th>Importe (MN)</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Panel Reportes -->
-        <div id="reportes" class="panel">
-            <h2 style="margin-bottom: 20px;">Consultas Históricas y Exportación</h2>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Consultar por Mes y Año</label>
-                    <input type="month" id="periodoConsulta">
-                    <button onclick="consultarHistorico()" style="margin-top: 10px;">🔍 Consultar</button>
-                </div>
-                <div class="form-group">
-                    <label>Exportar Listado de Tarjetas</label>
-                    <button onclick="exportarListadoTarjetas()" class="btn-success" style="margin-top: 26px;">📎 Exportar a Excel</button>
-                </div>
-                <div class="form-group">
-                    <label>Exportar Movimientos por Periodo</label>
-                    <button onclick="exportarMovimientosPeriodo()" class="btn-success" style="margin-top: 26px;">📊 Exportar Movimientos</button>
-                </div>
-                <div class="form-group">
-                    <label>Respaldo Completo</label>
-                    <button onclick="exportarRespaldo()" class="btn-secondary" style="margin-top: 26px;">💾 Exportar Respaldo</button>
-                    <button onclick="importarDatos()" class="btn-secondary" style="margin-top: 6px;">📂 Importar Respaldo</button>
-                </div>
-            </div>
-            <div id="resultadoConsulta" class="report-box"></div>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box">
+            <h2>🚛 Control de Combustible</h2>
+            <p style="color: #666; margin-bottom: 20px;">Dirección Provincial de Transporte</p>
+            <input type="text" id="loginUser" placeholder="Usuario" autocomplete="off">
+            <input type="password" id="loginPass" placeholder="Contraseña">
+            <button onclick="iniciarSesion()">Ingresar al Sistema</button>
+            <div id="loginError" class="login-error"></div>
         </div>
     </div>
 
-    <div class="footer">
-        Desarrollado por <span>Reynier Velázquez Morales</span> | Todos los Derechos Reservados 2026
+    <!-- Main Content -->
+    <div id="mainContent" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <div>
+                    <h1>🚛 Sistema de Control de Combustible</h1>
+                    <p>Dirección Provincial de Transporte - Gestión Integral de Flota y Combustible</p>
+                </div>
+                <div class="user-info">
+                    <span>👤 <span id="userName">Sarmiento</span></span>
+                    <button class="btn-logout" onclick="cambiarPassword()">🔑 Cambiar Contraseña</button>
+                    <button class="btn-logout" onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <!-- Indicador de Mes Actual con controles -->
+            <div class="month-indicator">
+                <div class="month-controls">
+                    <button class="month-nav-btn" onclick="cambiarMes(-1)">◀ Mes Anterior</button>
+                    <div class="current-month">
+                        📅 Trabajando en: <span id="currentMonthDisplay">Cargando...</span>
+                    </div>
+                    <button class="month-nav-btn" onclick="cambiarMes(1)">Mes Siguiente ▶</button>
+                </div>
+                <div class="month-selector">
+                    <label>Ir a mes específico:</label>
+                    <input type="month" id="selectorMesManual">
+                    <button onclick="irAMesEspecifico()" class="btn-info">Ir</button>
+                </div>
+            </div>
+
+            <div class="dashboard">
+                <div class="card primary">
+                    <h3>⛽ Total Combustible en Tarjetas</h3>
+                    <div class="value" id="totalLitros">0</div>
+                    <div class="sub">Litros disponibles</div>
+                    <div class="value" id="totalDinero" style="font-size: 20px; margin-top: 8px;">$0.00</div>
+                    <div class="sub">Valor en MN</div>
+                </div>
+                <div class="card b90">
+                    <h3>🟠 Liberación B90</h3>
+                    <div class="value" id="liberacionB90Disponible">0</div>
+                    <div class="sub">Litros disponibles - $16.40/L</div>
+                    <div class="value" id="valorB90" style="font-size: 16px;">$0.00</div>
+                </div>
+                <div class="card b83">
+                    <h3>🟢 Liberación B83</h3>
+                    <div class="value" id="liberacionB83Disponible">0</div>
+                    <div class="sub">Litros disponibles - $14.60/L</div>
+                    <div class="value" id="valorB83" style="font-size: 16px;">$0.00</div>
+                </div>
+                <div class="card warning">
+                    <h3>📊 Consumido en el Mes</h3>
+                    <div class="value" id="consumidoMes">0</div>
+                    <div class="sub">Litros utilizados</div>
+                    <div class="value" id="consumidoMesDinero" style="font-size: 16px;">$0.00</div>
+                </div>
+            </div>
+
+            <div class="liberacion-box">
+                <h3 style="margin-bottom: 15px;">📝 Registro de Liberación Mensual</h3>
+                <div class="liberacion-grid">
+                    <div class="liberacion-item">
+                        <label>🟠 Gasolina B90 ($16.40/L)</label>
+                        <input type="number" id="liberarB90" step="0.01" placeholder="Cantidad en litros">
+                        <button onclick="registrarLiberacion('B90')" class="btn-warning" style="width:100%; margin-top:10px;">Registrar Liberación B90</button>
+                        <div style="margin-top: 10px; font-size: 13px;">Disponible: <span id="dispB90">0</span> L | $<span id="dispB90Valor">0</span></div>
+                    </div>
+                    <div class="liberacion-item">
+                        <label>🟢 Gasolina B83 ($14.60/L)</label>
+                        <input type="number" id="liberarB83" step="0.01" placeholder="Cantidad en litros">
+                        <button onclick="registrarLiberacion('B83')" class="btn-info" style="width:100%; margin-top:10px;">Registrar Liberación B83</button>
+                        <div style="margin-top: 10px; font-size: 13px;">Disponible: <span id="dispB83">0</span> L | $<span id="dispB83Valor">0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('carga')">⛽ Registrar Consumo</button>
+                <button class="tab-btn" onclick="showTab('recarga')">💸 Recargar Tarjetas</button>
+                <button class="tab-btn" onclick="showTab('tarjetas')">💳 Tarjetas y Medios</button>
+                <button class="tab-btn" onclick="showTab('movimientos')">📋 Historial</button>
+                <button class="tab-btn" onclick="showTab('reportes')">📊 Reportes</button>
+            </div>
+
+            <!-- Panel Carga con fecha seleccionable -->
+            <div id="carga" class="panel active">
+                <h2>Registrar Consumo de Combustible</h2>
+                <form id="consumoForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>📅 Fecha del Consumo *</label>
+                            <input type="date" id="fechaConsumo" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tarjeta</label>
+                            <select id="tarjetaSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Comprobante</label>
+                            <input type="text" id="comprobante" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad en Litros</label>
+                            <input type="number" id="litros" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Saldo Actual de la Tarjeta</label>
+                            <input type="text" id="saldoActual" readonly style="background:#f8f9fa;">
+                        </div>
+                    </div>
+                    <button type="submit">✅ Registrar Consumo</button>
+                </form>
+                <div id="mensaje" style="margin-top:20px; padding:12px; border-radius:8px;"></div>
+            </div>
+
+            <!-- Panel Recarga -->
+            <div id="recarga" class="panel">
+                <h2>Recargar Tarjetas (Descuenta de Liberación)</h2>
+                <form id="recargaForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>📅 Fecha de Recarga *</label>
+                            <input type="date" id="fechaRecarga" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tarjeta</label>
+                            <select id="tarjetaRecargaSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo Combustible</label>
+                            <input type="text" id="tipoCombustibleMostrar" readonly style="background:#f8f9fa;">
+                        </div>
+                        <div class="form-group">
+                            <label>Saldo Actual</label>
+                            <input type="text" id="saldoActualRecarga" readonly style="background:#f8f9fa;">
+                        </div>
+                        <div class="form-group">
+                            <label>Litros a Recargar</label>
+                            <input type="number" id="cantidadRecarga" step="0.01" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Liberación Disponible en el Mes de la Fecha</label>
+                            <input type="text" id="liberacionDisponibleMostrar" readonly style="background:#d4edda; font-weight:bold;">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-success">➕ Recargar Tarjeta</button>
+                </form>
+                <div id="mensajeRecarga" style="margin-top:20px; padding:12px; border-radius:8px;"></div>
+            </div>
+
+            <!-- Panel Tarjetas -->
+            <div id="tarjetas" class="panel">
+                <h2>Registrar Nueva Tarjeta</h2>
+                <form id="tarjetaForm">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Código</label><input type="text" id="codigoTarjeta" required></div>
+                        <div class="form-group"><label>Saldo Inicial (L)</label><input type="number" id="saldoInicial" step="0.01" required></div>
+                        <div class="form-group"><label>Tipo Combustible</label><select id="tipoCombustible"><option value="B90">B90</option><option value="B83">B83</option><option value="Diesel">Diesel</option></select></div>
+                        <div class="form-group"><label>Matrícula</label><input type="text" id="matricula" required></div>
+                        <div class="form-group"><label>Responsable</label><input type="text" id="responsable" required></div>
+                        <div class="form-group"><label>Medio</label><input type="text" id="medioTransporte" required></div>
+                        <div class="form-group"><label>Habilitado</label><select id="habilitado"><option value="true">Sí</option><option value="false">No</option></select></div>
+                    </div>
+                    <button type="submit">➕ Registrar</button>
+                </form>
+                <div class="table-container">
+                    <h3>Listado de Tarjetas</h3>
+                    <table id="tarjetasTable">
+                        <thead><tr><th>Código</th><th>Matrícula</th><th>Medio</th><th>Responsable</th><th>Combustible</th><th>Saldo (L)</th><th>Saldo ($)</th><th>Estado</th><th>Acciones</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel Movimientos -->
+            <div id="movimientos" class="panel">
+                <h2>Historial de Movimientos</h2>
+                <div class="search-box">
+                    <label>Buscar por Tarjeta:</label>
+                    <select id="buscarTarjetaSelect" style="width:300px;">
+                        <option value="">-- Todas --</option>
+                    </select>
+                    <button onclick="buscarMovimientosPorTarjeta()">Buscar</button>
+                    <button onclick="limpiarBusquedaMovimientos()" class="btn-secondary">Mostrar Todos</button>
+                </div>
+                <div class="table-container">
+                    <table id="movimientosTable">
+                        <thead><tr><th>Fecha</th><th>Tipo</th><th>Tarjeta</th><th>Matrícula</th><th>Responsable</th><th>Combustible</th><th>Comprobante</th><th>Litros</th><th>Importe ($)</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel Reportes -->
+            <div id="reportes" class="panel">
+                <h2>Reportes y Exportación</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Consultar Mes</label>
+                        <input type="month" id="periodoConsulta">
+                        <button onclick="consultarHistorico()" style="margin-top:10px;">Consultar</button>
+                    </div>
+                    <div class="form-group">
+                        <button onclick="exportarListadoTarjetas()" class="btn-success" style="margin-top:26px;">📎 Exportar Tarjetas a Excel</button>
+                    </div>
+                    <div class="form-group">
+                        <button onclick="exportarMovimientosPeriodo()" class="btn-success" style="margin-top:26px;">📊 Exportar Movimientos</button>
+                    </div>
+                    <div class="form-group">
+                        <button onclick="exportarRespaldo()" class="btn-secondary">💾 Exportar Respaldo</button>
+                        <button onclick="importarDatos()" class="btn-secondary" style="margin-top:6px;">📂 Importar Respaldo</button>
+                    </div>
+                </div>
+                <div id="resultadoConsulta" class="report-box"></div>
+            </div>
+        </div>
+        <div class="footer">
+            Desarrollado por <span>Reynier Velázquez Morales</span> | Todos los Derechos Reservados 2026
+        </div>
     </div>
 
     <script>
-        // Precios por tipo de combustible (MN por litro)
         const PRECIOS = { B90: 16.40, B83: 14.60, Diesel: 13.99 };
-        
-        let tarjetas = [];
-        let movimientos = [];
-        let liberaciones = []; // Almacena historial de liberaciones por mes
-        let filtroTarjetaId = null;
+        let tarjetas = [], movimientos = [], liberaciones = [], filtroTarjetaId = null;
+        let usuarioActual = { nombre: "Sarmiento", password: "Sarmiento*2026" };
+        let mesTrabajoActual = null;
 
-        // Obtener liberación total del mes actual para un tipo
-        function obtenerLiberacionMesActual(tipo) {
+        // Obtener mes actual en formato YYYY-MM
+        function getCurrentYearMonth() {
             const ahora = new Date();
-            const mesActual = `${ahora.getFullYear()}-${(ahora.getMonth() + 1).toString().padStart(2, '0')}`;
-            const liberacion = liberaciones.find(l => l.mes === mesActual && l.tipo === tipo);
+            return `${ahora.getFullYear()}-${(ahora.getMonth() + 1).toString().padStart(2, '0')}`;
+        }
+
+        // Inicializar mes de trabajo
+        function inicializarMesTrabajo() {
+            const guardado = localStorage.getItem('mesTrabajoActual');
+            if (guardado) {
+                mesTrabajoActual = guardado;
+            } else {
+                mesTrabajoActual = getCurrentYearMonth();
+                localStorage.setItem('mesTrabajoActual', mesTrabajoActual);
+            }
+            actualizarDisplayMes();
+        }
+
+        function cambiarMes(delta) {
+            const [anio, mes] = mesTrabajoActual.split('-');
+            let nuevaFecha = new Date(parseInt(anio), parseInt(mes) - 1 + delta, 1);
+            mesTrabajoActual = `${nuevaFecha.getFullYear()}-${(nuevaFecha.getMonth() + 1).toString().padStart(2, '0')}`;
+            localStorage.setItem('mesTrabajoActual', mesTrabajoActual);
+            actualizarDisplayMes();
+            actualizarTodo();
+            mostrarMensaje(`Cambiado al mes: ${getNombreMes(mesTrabajoActual)}`, 'success', 'mensaje');
+        }
+
+        function irAMesEspecifico() {
+            const selector = document.getElementById('selectorMesManual');
+            if (selector.value) {
+                mesTrabajoActual = selector.value;
+                localStorage.setItem('mesTrabajoActual', mesTrabajoActual);
+                actualizarDisplayMes();
+                actualizarTodo();
+                mostrarMensaje(`Cambiado al mes: ${getNombreMes(mesTrabajoActual)}`, 'success', 'mensaje');
+                selector.value = '';
+            }
+        }
+
+        function getNombreMes(monthString) {
+            const [anio, mes] = monthString.split('-');
+            const nombres = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            return `${nombres[parseInt(mes)-1]} ${anio}`;
+        }
+
+        function actualizarDisplayMes() {
+            document.getElementById('currentMonthDisplay').innerHTML = getNombreMes(mesTrabajoActual);
+            // Setear fecha por defecto en los inputs de fecha
+            const fechaDefecto = document.getElementById('fechaConsumo');
+            if (fechaDefecto && !fechaDefecto.value) {
+                const [anio, mes] = mesTrabajoActual.split('-');
+                fechaDefecto.value = `${anio}-${mes}-15`;
+            }
+            const fechaRecarga = document.getElementById('fechaRecarga');
+            if (fechaRecarga && !fechaRecarga.value) {
+                const [anio, mes] = mesTrabajoActual.split('-');
+                fechaRecarga.value = `${anio}-${mes}-15`;
+            }
+        }
+
+        function obtenerLiberacionMes(mes, tipo) {
+            const liberacion = liberaciones.find(l => l.mes === mes && l.tipo === tipo);
             return liberacion ? liberacion.cantidad : 0;
         }
 
-        // Obtener liberación disponible (total liberado - recargado en tarjetas de ese tipo en el mes)
-        function obtenerLiberacionDisponible(tipo) {
-            const liberacionTotal = obtenerLiberacionMesActual(tipo);
-            const ahora = new Date();
-            const mesActual = `${ahora.getFullYear()}-${(ahora.getMonth() + 1).toString().padStart(2, '0')}`;
-            
-            // Sumar todas las recargas hechas en el mes actual para tarjetas de este tipo
-            const recargado = movimientos
-                .filter(m => {
-                    const fechaMov = new Date(m.fecha);
-                    const mesMov = `${fechaMov.getFullYear()}-${(fechaMov.getMonth() + 1).toString().padStart(2, '0')}`;
-                    return m.tipoMovimiento === 'RECARGA' && 
-                           mesMov === mesActual && 
-                           m.tipoCombustible === tipo;
-                })
-                .reduce((sum, m) => sum + m.litros, 0);
-            
+        function obtenerLiberacionDisponible(mes, tipo) {
+            const liberacionTotal = obtenerLiberacionMes(mes, tipo);
+            const recargado = movimientos.filter(m => m.tipoMovimiento === 'RECARGA' && 
+                m.mesMovimiento === mes && m.tipoCombustible === tipo).reduce((s, m) => s + m.litros, 0);
             return liberacionTotal - recargado;
         }
 
         function cargarDatos() {
-            const stored = localStorage.getItem('combustibleDPT_v5');
+            const storedUser = localStorage.getItem('usuarioDPT');
+            if (storedUser) usuarioActual = JSON.parse(storedUser);
+            const stored = localStorage.getItem('combustibleDPT_v8');
             if (stored) {
                 const data = JSON.parse(stored);
                 tarjetas = data.tarjetas || [];
@@ -645,18 +812,18 @@
                 liberaciones = data.liberaciones || [];
             } else {
                 tarjetas = [
-                    { id: '1', codigo: 'TARJ-001', saldo: 500, tipo: 'Diesel', matricula: 'ABC-123', responsable: 'Juan Pérez García', medio: 'Ómnibus', habilitado: true },
-                    { id: '2', codigo: 'TARJ-002', saldo: 300, tipo: 'B90', matricula: 'XYZ-789', responsable: 'María López Martínez', medio: 'Camión', habilitado: true },
-                    { id: '3', codigo: 'TARJ-003', saldo: 0, tipo: 'B83', matricula: 'DEF-456', responsable: 'Carlos Rodríguez', medio: 'Auto', habilitado: false }
+                    { id: '1', codigo: 'TARJ-001', saldo: 500, tipo: 'Diesel', matricula: 'ABC-123', responsable: 'Juan Pérez', medio: 'Ómnibus', habilitado: true },
+                    { id: '2', codigo: 'TARJ-002', saldo: 300, tipo: 'B90', matricula: 'XYZ-789', responsable: 'María López', medio: 'Camión', habilitado: true }
                 ];
                 movimientos = [];
                 liberaciones = [];
             }
+            inicializarMesTrabajo();
             actualizarTodo();
         }
 
         function guardarDatos() {
-            localStorage.setItem('combustibleDPT_v5', JSON.stringify({ tarjetas, movimientos, liberaciones }));
+            localStorage.setItem('combustibleDPT_v8', JSON.stringify({ tarjetas, movimientos, liberaciones }));
         }
 
         function actualizarTodo() {
@@ -665,238 +832,140 @@
             actualizarTablaTarjetas();
             actualizarBusquedaSelect();
             actualizarTablaMovimientos();
-            actualizarLiberacionDisponibleUI();
             guardarDatos();
         }
 
-        function actualizarLiberacionDisponibleUI() {
-            const dispB90 = obtenerLiberacionDisponible('B90');
-            const dispB83 = obtenerLiberacionDisponible('B83');
-            document.getElementById('dispB90').textContent = dispB90.toFixed(2);
-            document.getElementById('dispB83').textContent = dispB83.toFixed(2);
-        }
-
         function actualizarDashboard() {
-            const totalLitros = tarjetas.reduce((sum, t) => sum + (t.habilitado ? t.saldo : 0), 0);
+            const totalLitros = tarjetas.reduce((s, t) => s + (t.habilitado ? t.saldo : 0), 0);
             let totalDinero = 0;
-            tarjetas.forEach(t => {
-                if (t.habilitado) totalDinero += t.saldo * PRECIOS[t.tipo];
-            });
+            tarjetas.forEach(t => { if (t.habilitado) totalDinero += t.saldo * PRECIOS[t.tipo]; });
             document.getElementById('totalLitros').textContent = totalLitros.toFixed(2);
             document.getElementById('totalDinero').textContent = `$${totalDinero.toFixed(2)}`;
             
-            const dispB90 = obtenerLiberacionDisponible('B90');
-            const dispB83 = obtenerLiberacionDisponible('B83');
+            const dispB90 = obtenerLiberacionDisponible(mesTrabajoActual, 'B90');
+            const dispB83 = obtenerLiberacionDisponible(mesTrabajoActual, 'B83');
             document.getElementById('liberacionB90Disponible').textContent = dispB90.toFixed(2);
             document.getElementById('liberacionB83Disponible').textContent = dispB83.toFixed(2);
             document.getElementById('valorB90').textContent = `$${(dispB90 * PRECIOS.B90).toFixed(2)}`;
             document.getElementById('valorB83').textContent = `$${(dispB83 * PRECIOS.B83).toFixed(2)}`;
+            document.getElementById('dispB90').textContent = dispB90.toFixed(2);
+            document.getElementById('dispB83').textContent = dispB83.toFixed(2);
+            document.getElementById('dispB90Valor').textContent = (dispB90 * PRECIOS.B90).toFixed(2);
+            document.getElementById('dispB83Valor').textContent = (dispB83 * PRECIOS.B83).toFixed(2);
             
-            const mesActual = new Date().getMonth();
-            const anioActual = new Date().getFullYear();
-            const consumidoMes = movimientos.filter(m => {
-                const fecha = new Date(m.fecha);
-                return fecha.getMonth() === mesActual && fecha.getFullYear() === anioActual && m.tipoMovimiento === 'CONSUMO';
-            }).reduce((sum, m) => sum + m.litros, 0);
+            const consumidoMes = movimientos.filter(m => m.tipoMovimiento === 'CONSUMO' && m.mesMovimiento === mesTrabajoActual)
+                .reduce((s, m) => s + m.litros, 0);
+            let consumidoDinero = 0;
+            movimientos.filter(m => m.tipoMovimiento === 'CONSUMO' && m.mesMovimiento === mesTrabajoActual).forEach(m => {
+                const tarjeta = tarjetas.find(t => t.id === m.tarjetaId);
+                if (tarjeta) consumidoDinero += m.litros * PRECIOS[tarjeta.tipo];
+            });
             document.getElementById('consumidoMes').textContent = consumidoMes.toFixed(2);
+            document.getElementById('consumidoMesDinero').textContent = `$${consumidoDinero.toFixed(2)}`;
         }
 
         function actualizarSelectores() {
             const select = document.getElementById('tarjetaSelect');
             select.innerHTML = '<option value="">-- Seleccione --</option>' + 
-                tarjetas.filter(t => t.habilitado && t.saldo > 0).map(t => 
-                    `<option value="${t.id}">${t.codigo} - ${t.matricula} (${t.tipo}) - ${t.saldo.toFixed(2)} L</option>`
-                ).join('');
-            
+                tarjetas.filter(t => t.habilitado && t.saldo > 0).map(t => `<option value="${t.id}">${t.codigo} - ${t.matricula} (${t.tipo}) - ${t.saldo.toFixed(2)} L ($${(t.saldo * PRECIOS[t.tipo]).toFixed(2)})</option>`).join('');
             select.onchange = function() {
-                const tarjeta = tarjetas.find(t => t.id === this.value);
-                if (tarjeta) document.getElementById('saldoActual').value = `${tarjeta.saldo.toFixed(2)} L (${tarjeta.tipo})`;
-                else document.getElementById('saldoActual').value = '';
+                const t = tarjetas.find(t => t.id === this.value);
+                if (t) document.getElementById('saldoActual').value = `${t.saldo.toFixed(2)} L ($${(t.saldo * PRECIOS[t.tipo]).toFixed(2)})`;
             };
-
-            // Selector para recarga
+            
             const selectRecarga = document.getElementById('tarjetaRecargaSelect');
             selectRecarga.innerHTML = '<option value="">-- Seleccione --</option>' + 
-                tarjetas.filter(t => t.habilitado).map(t => 
-                    `<option value="${t.id}">${t.codigo} - ${t.matricula} (${t.tipo})</option>`
-                ).join('');
-            
+                tarjetas.filter(t => t.habilitado).map(t => `<option value="${t.id}">${t.codigo} - ${t.matricula} (${t.tipo})</option>`).join('');
             selectRecarga.onchange = function() {
-                const tarjeta = tarjetas.find(t => t.id === this.value);
-                if (tarjeta) {
-                    document.getElementById('tipoCombustibleMostrar').value = `${tarjeta.tipo} - $${PRECIOS[tarjeta.tipo]}/L`;
-                    document.getElementById('saldoActualRecarga').value = `${tarjeta.saldo.toFixed(2)} L`;
-                    const disponible = obtenerLiberacionDisponible(tarjeta.tipo);
-                    document.getElementById('liberacionDisponibleMostrar').value = `${disponible.toFixed(2)} L disponibles para recargar`;
-                } else {
-                    document.getElementById('tipoCombustibleMostrar').value = '';
-                    document.getElementById('saldoActualRecarga').value = '';
-                    document.getElementById('liberacionDisponibleMostrar').value = '';
+                const t = tarjetas.find(t => t.id === this.value);
+                if (t) {
+                    document.getElementById('tipoCombustibleMostrar').value = `${t.tipo} - $${PRECIOS[t.tipo]}/L`;
+                    document.getElementById('saldoActualRecarga').value = `${t.saldo.toFixed(2)} L ($${(t.saldo * PRECIOS[t.tipo]).toFixed(2)})`;
+                    const fechaRecarga = document.getElementById('fechaRecarga').value;
+                    if (fechaRecarga) {
+                        const mesRecarga = fechaRecarga.substring(0, 7);
+                        const disp = obtenerLiberacionDisponible(mesRecarga, t.tipo);
+                        document.getElementById('liberacionDisponibleMostrar').value = `${disp.toFixed(2)} L disponibles ($${(disp * PRECIOS[t.tipo]).toFixed(2)})`;
+                    }
                 }
             };
         }
 
         function actualizarBusquedaSelect() {
             const select = document.getElementById('buscarTarjetaSelect');
-            select.innerHTML = '<option value="">-- Todas las tarjetas --</option>' + 
-                tarjetas.map(t => `<option value="${t.id}">${t.codigo} - ${t.matricula} (${t.responsable})</option>`).join('');
+            select.innerHTML = '<option value="">-- Todas --</option>' + 
+                tarjetas.map(t => `<option value="${t.id}">${t.codigo} - ${t.matricula}</option>`).join('');
         }
 
         function actualizarTablaTarjetas() {
             const tbody = document.querySelector('#tarjetasTable tbody');
             tbody.innerHTML = tarjetas.map(t => `
                 <tr>
-                    <td>${t.codigo}</td>
-                    <td>${t.matricula}</td>
-                    <td>${t.medio}</td>
-                    <td>${t.responsable}</td>
-                    <td>${t.tipo}</td>
-                    <td>${t.saldo.toFixed(2)} L</td>
-                    <td>$${(t.saldo * PRECIOS[t.tipo]).toFixed(2)}</td>
-                    <td><span class="badge ${t.habilitado ? 'badge-active' : 'badge-inactive'}">${t.habilitado ? 'Habilitado' : 'Deshabilitado'}</span></td>
-                    <td>
-                        <button onclick="toggleHabilitar('${t.id}')" class="${t.habilitado ? 'btn-warning' : 'btn-success'}" style="padding: 5px 10px; margin-right: 5px;">${t.habilitado ? 'Deshab.' : 'Habilitar'}</button>
-                        <button onclick="eliminarTarjeta('${t.id}')" class="btn-danger" style="padding: 5px 10px;">🗑 Eliminar</button>
-                    </td>
+                    <td>${t.codigo}</td><td>${t.matricula}</td><td>${t.medio}</td><td>${t.responsable}</td>
+                    <td>${t.tipo}</td><td>${t.saldo.toFixed(2)} L</td><td>$${(t.saldo * PRECIOS[t.tipo]).toFixed(2)}</td>
+                    <td><span class="badge ${t.habilitado ? 'badge-active' : 'badge-inactive'}">${t.habilitado ? 'Habilitado' : 'Deshab.'}</span></td>
+                    <td><button onclick="toggleHabilitar('${t.id}')" class="btn-warning" style="padding:5px 10px;">${t.habilitado ? 'Deshab.' : 'Habilitar'}</button>
+                    <button onclick="eliminarTarjeta('${t.id}')" class="btn-danger" style="padding:5px 10px;">🗑</button></td>
                 </tr>
             `).join('');
         }
 
         function actualizarTablaMovimientos() {
             const tbody = document.querySelector('#movimientosTable tbody');
-            let movimientosFiltrados = movimientos;
-            if (filtroTarjetaId) {
-                movimientosFiltrados = movimientos.filter(m => m.tarjetaId === filtroTarjetaId);
-            }
-            tbody.innerHTML = movimientosFiltrados.slice().reverse().map(m => {
-                const tarjeta = tarjetas.find(t => t.id === m.tarjetaId);
-                const tipoIcon = m.tipoMovimiento === 'RECARGA' ? '💸 RECARGA' : '⛽ CONSUMO';
-                const badgeColor = m.tipoMovimiento === 'RECARGA' ? 'style="color:#28a745; font-weight:bold;"' : 'style="color:#dc3545; font-weight:bold;"';
+            let filtrados = filtroTarjetaId ? movimientos.filter(m => m.tarjetaId === filtroTarjetaId) : movimientos;
+            tbody.innerHTML = filtrados.slice().reverse().map(m => {
+                const t = tarjetas.find(t => t.id === m.tarjetaId);
                 return `<tr>
                     <td>${new Date(m.fecha).toLocaleString()}</td>
-                    <td ${badgeColor}>${tipoIcon}</td>
-                    <td>${tarjeta ? tarjeta.codigo : 'N/A'}</td>
-                    <td>${tarjeta ? tarjeta.matricula : 'N/A'}</td>
-                    <td>${tarjeta ? tarjeta.responsable : 'N/A'}</td>
-                    <td>${tarjeta ? tarjeta.tipo : 'N/A'}</td>
-                    <td>${m.comprobante || '-'}</td>
-                    <td>${m.litros.toFixed(2)} L</td>
-                    <td>$${(m.litros * PRECIOS[tarjeta?.tipo]).toFixed(2)}</td>
+                    <td style="${m.tipoMovimiento === 'RECARGA' ? 'color:#28a745;font-weight:bold' : 'color:#dc3545;font-weight:bold'}">${m.tipoMovimiento === 'RECARGA' ? '💸 RECARGA' : '⛽ CONSUMO'}</td>
+                    <td>${t?.codigo || 'N/A'}</td><td>${t?.matricula || 'N/A'}</td><td>${t?.responsable || 'N/A'}</td>
+                    <td>${t?.tipo || 'N/A'}</td><td>${m.comprobante || '-'}</td>
+                    <td>${m.litros.toFixed(2)} L</td><td>$${(m.litros * PRECIOS[t?.tipo]).toFixed(2)}</td>
                 </tr>`;
             }).join('');
         }
 
+        window.registrarLiberacion = function(tipo) {
+            const inputId = tipo === 'B90' ? 'liberarB90' : 'liberarB83';
+            const cantidad = parseFloat(document.getElementById(inputId).value);
+            if (isNaN(cantidad) || cantidad <= 0) return mostrarMensaje(`Cantidad inválida para ${tipo}`, 'error', 'mensaje');
+            const index = liberaciones.findIndex(l => l.mes === mesTrabajoActual && l.tipo === tipo);
+            if (index !== -1) liberaciones[index].cantidad = cantidad;
+            else liberaciones.push({ id: Date.now().toString(), mes: mesTrabajoActual, tipo, cantidad, fechaRegistro: new Date().toISOString() });
+            actualizarTodo();
+            document.getElementById(inputId).value = '';
+            mostrarMensaje(`✅ Liberación ${cantidad} L de ${tipo} registrada para ${getNombreMes(mesTrabajoActual)} ($${(cantidad * PRECIOS[tipo]).toFixed(2)})`, 'success', 'mensaje');
+        };
+
+        window.toggleHabilitar = function(id) {
+            const t = tarjetas.find(t => t.id === id);
+            if (t) { t.habilitado = !t.habilitado; actualizarTodo(); }
+        };
+
         window.eliminarTarjeta = function(id) {
-            const tarjeta = tarjetas.find(t => t.id === id);
-            if (!tarjeta) return;
-            
-            if (confirm(`¿Está seguro de eliminar la tarjeta ${tarjeta.codigo}?\n\nSe eliminarán también TODOS los movimientos asociados a esta tarjeta. Esta acción no se puede deshacer.`)) {
-                const movimientosEliminados = movimientos.filter(m => m.tarjetaId === id).length;
+            if (confirm('¿Eliminar tarjeta y todos sus movimientos?')) {
                 movimientos = movimientos.filter(m => m.tarjetaId !== id);
                 tarjetas = tarjetas.filter(t => t.id !== id);
                 if (filtroTarjetaId === id) filtroTarjetaId = null;
                 actualizarTodo();
-                mostrarMensaje(`✅ Tarjeta ${tarjeta.codigo} y ${movimientosEliminados} movimientos eliminados correctamente`, 'success', 'mensaje');
+                mostrarMensaje('Tarjeta eliminada', 'success', 'mensaje');
             }
         };
 
         window.buscarMovimientosPorTarjeta = function() {
-            const select = document.getElementById('buscarTarjetaSelect');
-            filtroTarjetaId = select.value || null;
+            filtroTarjetaId = document.getElementById('buscarTarjetaSelect').value || null;
             actualizarTablaMovimientos();
-            const tarjeta = tarjetas.find(t => t.id === filtroTarjetaId);
-            if (filtroTarjetaId) {
-                mostrarMensaje(`Mostrando movimientos de la tarjeta: ${tarjeta.codigo}`, 'success', 'mensaje');
-            } else {
-                mostrarMensaje('Mostrando todos los movimientos', 'success', 'mensaje');
-            }
         };
 
         window.limpiarBusquedaMovimientos = function() {
             filtroTarjetaId = null;
             document.getElementById('buscarTarjetaSelect').value = '';
             actualizarTablaMovimientos();
-            mostrarMensaje('Mostrando todos los movimientos', 'success', 'mensaje');
-        };
-
-        window.registrarLiberacion = function(tipo) {
-            const inputId = tipo === 'B90' ? 'liberarB90' : 'liberarB83';
-            const cantidad = parseFloat(document.getElementById(inputId).value);
-            
-            if (isNaN(cantidad) || cantidad <= 0) {
-                mostrarMensaje(`Ingrese una cantidad válida para ${tipo}`, 'error', 'mensaje');
-                return;
-            }
-            
-            const ahora = new Date();
-            const mesActual = `${ahora.getFullYear()}-${(ahora.getMonth() + 1).toString().padStart(2, '0')}`;
-            
-            const index = liberaciones.findIndex(l => l.mes === mesActual && l.tipo === tipo);
-            
-            if (index !== -1) {
-                liberaciones[index].cantidad = cantidad;
-                liberaciones[index].fechaRegistro = new Date().toISOString();
-            } else {
-                liberaciones.push({
-                    id: Date.now().toString(),
-                    mes: mesActual,
-                    tipo: tipo,
-                    cantidad: cantidad,
-                    fechaRegistro: new Date().toISOString()
-                });
-            }
-            
-            actualizarTodo();
-            document.getElementById(inputId).value = '';
-            mostrarMensaje(`✅ Liberación registrada: ${cantidad.toFixed(2)} litros de ${tipo} para el mes ${mesActual}`, 'success', 'mensaje');
-        };
-
-        // Recargar tarjeta (descuenta de liberación disponible)
-        document.getElementById('recargaForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const tarjetaId = document.getElementById('tarjetaRecargaSelect').value;
-            const cantidad = parseFloat(document.getElementById('cantidadRecarga').value);
-            
-            const tarjeta = tarjetas.find(t => t.id === tarjetaId);
-            if (!tarjeta) { mostrarMensaje('Seleccione una tarjeta válida', 'error', 'mensajeRecarga'); return; }
-            if (!tarjeta.habilitado) { mostrarMensaje('Tarjeta deshabilitada', 'error', 'mensajeRecarga'); return; }
-            if (cantidad <= 0) { mostrarMensaje('Cantidad inválida', 'error', 'mensajeRecarga'); return; }
-            
-            const disponible = obtenerLiberacionDisponible(tarjeta.tipo);
-            if (disponible < cantidad) {
-                mostrarMensaje(`No hay suficiente combustible liberado disponible. Disponible: ${disponible.toFixed(2)} L de ${tarjeta.tipo}`, 'error', 'mensajeRecarga');
-                return;
-            }
-            
-            tarjeta.saldo += cantidad;
-            movimientos.push({
-                id: Date.now().toString(),
-                tarjetaId,
-                tipoMovimiento: 'RECARGA',
-                comprobante: `REC-${Date.now()}`,
-                litros: cantidad,
-                tipoCombustible: tarjeta.tipo,
-                fecha: new Date().toISOString()
-            });
-            
-            actualizarTodo();
-            document.getElementById('recargaForm').reset();
-            document.getElementById('cantidadRecarga').value = '';
-            mostrarMensaje(`✅ Recarga exitosa: ${cantidad.toFixed(2)} L de ${tarjeta.tipo} añadidos a ${tarjeta.codigo}. Nuevo saldo: ${tarjeta.saldo.toFixed(2)} L`, 'success', 'mensajeRecarga');
-        });
-
-        window.toggleHabilitar = function(id) {
-            const tarjeta = tarjetas.find(t => t.id === id);
-            if (tarjeta) {
-                tarjeta.habilitado = !tarjeta.habilitado;
-                actualizarTodo();
-                mostrarMensaje(`Tarjeta ${tarjeta.habilitado ? 'habilitada' : 'deshabilitada'} correctamente`, 'success', 'mensaje');
-            }
         };
 
         document.getElementById('tarjetaForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const nuevaTarjeta = {
+            tarjetas.push({
                 id: Date.now().toString(),
                 codigo: document.getElementById('codigoTarjeta').value,
                 saldo: parseFloat(document.getElementById('saldoInicial').value),
@@ -905,12 +974,10 @@
                 responsable: document.getElementById('responsable').value,
                 medio: document.getElementById('medioTransporte').value,
                 habilitado: document.getElementById('habilitado').value === 'true'
-            };
-            if (nuevaTarjeta.saldo < 0) { mostrarMensaje('Saldo inválido', 'error', 'mensaje'); return; }
-            tarjetas.push(nuevaTarjeta);
+            });
             actualizarTodo();
-            document.getElementById('tarjetaForm').reset();
-            mostrarMensaje('Tarjeta y medio registrados exitosamente', 'success', 'mensaje');
+            e.target.reset();
+            mostrarMensaje('Tarjeta registrada', 'success', 'mensaje');
         });
 
         document.getElementById('consumoForm').addEventListener('submit', (e) => {
@@ -918,109 +985,98 @@
             const tarjetaId = document.getElementById('tarjetaSelect').value;
             const comprobante = document.getElementById('comprobante').value;
             const litros = parseFloat(document.getElementById('litros').value);
-            
+            const fecha = document.getElementById('fechaConsumo').value;
             const tarjeta = tarjetas.find(t => t.id === tarjetaId);
-            if (!tarjeta) { mostrarMensaje('Seleccione una tarjeta válida', 'error', 'mensaje'); return; }
-            if (!tarjeta.habilitado) { mostrarMensaje('Tarjeta deshabilitada', 'error', 'mensaje'); return; }
-            if (litros <= 0) { mostrarMensaje('Cantidad inválida', 'error', 'mensaje'); return; }
-            if (tarjeta.saldo < litros) { mostrarMensaje(`Saldo insuficiente. Disponible: ${tarjeta.saldo.toFixed(2)} L`, 'error', 'mensaje'); return; }
-            
+            if (!tarjeta) return mostrarMensaje('Seleccione tarjeta', 'error', 'mensaje');
+            if (!fecha) return mostrarMensaje('Seleccione fecha', 'error', 'mensaje');
+            if (litros <= 0) return mostrarMensaje('Cantidad inválida', 'error', 'mensaje');
+            if (tarjeta.saldo < litros) return mostrarMensaje('Saldo insuficiente', 'error', 'mensaje');
             tarjeta.saldo -= litros;
-            movimientos.push({
-                id: Date.now().toString(),
-                tarjetaId,
-                tipoMovimiento: 'CONSUMO',
-                comprobante,
-                litros,
+            const mesMovimiento = fecha.substring(0, 7);
+            movimientos.push({ 
+                id: Date.now().toString(), 
+                tarjetaId, 
+                tipoMovimiento: 'CONSUMO', 
+                comprobante, 
+                litros, 
                 tipoCombustible: tarjeta.tipo,
-                fecha: new Date().toISOString()
+                mesMovimiento: mesMovimiento,
+                fecha: new Date(fecha).toISOString()
             });
             actualizarTodo();
-            document.getElementById('consumoForm').reset();
-            mostrarMensaje(`✅ Consumo registrado: ${litros.toFixed(2)} L - Importe: $${(litros * PRECIOS[tarjeta.tipo]).toFixed(2)} MN`, 'success', 'mensaje');
+            e.target.reset();
+            document.getElementById('fechaConsumo').value = `${mesTrabajoActual}-15`;
+            mostrarMensaje(`✅ Consumo ${litros} L - $${(litros * PRECIOS[tarjeta.tipo]).toFixed(2)} registrado para el ${fecha}`, 'success', 'mensaje');
+        });
+
+        document.getElementById('recargaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const tarjetaId = document.getElementById('tarjetaRecargaSelect').value;
+            const litros = parseFloat(document.getElementById('cantidadRecarga').value);
+            const fecha = document.getElementById('fechaRecarga').value;
+            const tarjeta = tarjetas.find(t => t.id === tarjetaId);
+            if (!tarjeta) return mostrarMensaje('Seleccione tarjeta', 'error', 'mensajeRecarga');
+            if (!fecha) return mostrarMensaje('Seleccione fecha', 'error', 'mensajeRecarga');
+            const mesRecarga = fecha.substring(0, 7);
+            const disponible = obtenerLiberacionDisponible(mesRecarga, tarjeta.tipo);
+            if (litros <= 0) return mostrarMensaje('Cantidad inválida', 'error', 'mensajeRecarga');
+            if (disponible < litros) return mostrarMensaje(`Solo ${disponible.toFixed(2)} L disponibles ($${(disponible * PRECIOS[tarjeta.tipo]).toFixed(2)})`, 'error', 'mensajeRecarga');
+            tarjeta.saldo += litros;
+            movimientos.push({ 
+                id: Date.now().toString(), 
+                tarjetaId, 
+                tipoMovimiento: 'RECARGA', 
+                comprobante: `REC-${Date.now()}`, 
+                litros, 
+                tipoCombustible: tarjeta.tipo,
+                mesMovimiento: mesRecarga,
+                fecha: new Date(fecha).toISOString()
+            });
+            actualizarTodo();
+            document.getElementById('cantidadRecarga').value = '';
+            document.getElementById('fechaRecarga').value = `${mesTrabajoActual}-15`;
+            mostrarMensaje(`✅ Recarga ${litros} L - $${(litros * PRECIOS[tarjeta.tipo]).toFixed(2)} registrada para el ${fecha}`, 'success', 'mensajeRecarga');
         });
 
         window.consultarHistorico = function() {
             const periodo = document.getElementById('periodoConsulta').value;
-            if (!periodo) { mostrarMensaje('Seleccione un mes y año', 'error', 'mensaje'); return; }
-            const [anio, mes] = periodo.split('-');
-            const filtrados = movimientos.filter(m => {
-                const fecha = new Date(m.fecha);
-                return fecha.getFullYear() == anio && (fecha.getMonth() + 1) == parseInt(mes);
+            if (!periodo) return mostrarMensaje('Seleccione mes', 'error', 'mensaje');
+            const filtrados = movimientos.filter(m => m.mesMovimiento === periodo);
+            const totalConsumo = filtrados.filter(m => m.tipoMovimiento === 'CONSUMO').reduce((s, m) => s + m.litros, 0);
+            const totalRecarga = filtrados.filter(m => m.tipoMovimiento === 'RECARGA').reduce((s, m) => s + m.litros, 0);
+            let totalDinero = 0;
+            filtrados.forEach(m => {
+                const t = tarjetas.find(t => t.id === m.tarjetaId);
+                if (t) totalDinero += m.litros * PRECIOS[t.tipo];
             });
-            
-            const liberacionB90Periodo = liberaciones.find(l => l.mes === periodo && l.tipo === 'B90');
-            const liberacionB83Periodo = liberaciones.find(l => l.mes === periodo && l.tipo === 'B83');
-            
-            const consumos = filtrados.filter(m => m.tipoMovimiento === 'CONSUMO');
-            const recargas = filtrados.filter(m => m.tipoMovimiento === 'RECARGA');
-            
-            let totalLitrosConsumo = consumos.reduce((s, m) => s + m.litros, 0);
-            let totalDineroConsumo = 0;
-            consumos.forEach(m => {
-                const tarjeta = tarjetas.find(t => t.id === m.tarjetaId);
-                if (tarjeta) totalDineroConsumo += m.litros * PRECIOS[tarjeta.tipo];
-            });
-            
-            let totalRecargas = recargas.reduce((s, m) => s + m.litros, 0);
-            
-            const detalles = filtrados.map(m => {
-                const tarjeta = tarjetas.find(t => t.id === m.tarjetaId);
-                const tipoMov = m.tipoMovimiento === 'RECARGA' ? '💸 RECARGA' : '⛽ CONSUMO';
-                return `<tr>
-                    <td>${new Date(m.fecha).toLocaleDateString()}</td>
-                    <td>${tipoMov}</td>
-                    <td>${tarjeta?.codigo || 'N/A'}</td>
-                    <td>${tarjeta?.matricula || 'N/A'}</td>
-                    <td>${tarjeta?.responsable || 'N/A'}</td>
-                    <td>${m.comprobante || '-'}</td>
-                    <td>${m.litros.toFixed(2)}</td>
-                    <td>$${(m.litros * PRECIOS[tarjeta?.tipo]).toFixed(2)}</td>
-                </tr>`;
-            }).join('');
-            
             document.getElementById('resultadoConsulta').innerHTML = `
-                <h3>📅 Reporte ${periodo}</h3>
-                <p><strong>🟠 Liberación B90:</strong> ${liberacionB90Periodo ? liberacionB90Periodo.cantidad.toFixed(2) : '0'} L ($${(liberacionB90Periodo ? liberacionB90Periodo.cantidad * PRECIOS.B90 : 0).toFixed(2)} MN)</p>
-                <p><strong>🟢 Liberación B83:</strong> ${liberacionB83Periodo ? liberacionB83Periodo.cantidad.toFixed(2) : '0'} L ($${(liberacionB83Periodo ? liberacionB83Periodo.cantidad * PRECIOS.B83 : 0).toFixed(2)} MN)</p>
-                <hr style="margin: 10px 0;">
-                <p><strong>💰 Total consumido:</strong> ${totalLitrosConsumo.toFixed(2)} Litros</p>
-                <p><strong>💵 Valor consumido:</strong> $${totalDineroConsumo.toFixed(2)} MN</p>
-                <p><strong>📈 Total recargado en tarjetas:</strong> ${totalRecargas.toFixed(2)} Litros</p>
-                <p><strong>📋 Movimientos totales:</strong> ${filtrados.length} registros</p>
-                ${filtrados.length > 0 ? `<div class="table-container"><table style="margin-top:15px; font-size:13px"><thead><tr><th>Fecha</th><th>Tipo</th><th>Tarjeta</th><th>Matrícula</th><th>Responsable</th><th>Comprobante</th><th>Litros</th><th>Importe</th></tr></thead><tbody>${detalles}</tbody></table></div>` : '<p>No hay movimientos en este período</p>'}
+                <h3>📅 Reporte ${getNombreMes(periodo)}</h3>
+                <p>⛽ Consumo: ${totalConsumo.toFixed(2)} L ($${totalDinero.toFixed(2)})</p>
+                <p>💸 Recargas: ${totalRecarga.toFixed(2)} L</p>
+                <p>📋 Total movimientos: ${filtrados.length}</p>
             `;
         };
 
         window.exportarListadoTarjetas = function() {
-            let data = [['Código', 'Matrícula', 'Medio', 'Responsable', 'Combustible', 'Saldo (L)', 'Valor (MN)', 'Estado']];
-            tarjetas.forEach(t => {
-                data.push([t.codigo, t.matricula, t.medio, t.responsable, t.tipo, t.saldo.toFixed(2), (t.saldo * PRECIOS[t.tipo]).toFixed(2), t.habilitado ? 'Habilitado' : 'Deshabilitado']);
-            });
-            exportarCSV(data, 'Listado_Tarjetas_Medios');
+            let data = [['Código','Matrícula','Medio','Responsable','Combustible','Saldo(L)','Saldo($)','Estado']];
+            tarjetas.forEach(t => data.push([t.codigo, t.matricula, t.medio, t.responsable, t.tipo, t.saldo.toFixed(2), (t.saldo * PRECIOS[t.tipo]).toFixed(2), t.habilitado ? 'Habilitado' : 'Deshabilitado']));
+            exportarCSV(data, 'Tarjetas');
         };
 
         window.exportarMovimientosPeriodo = function() {
             const periodo = document.getElementById('periodoConsulta').value;
-            if (!periodo) { mostrarMensaje('Seleccione un período para exportar', 'error', 'mensaje'); return; }
-            const [anio, mes] = periodo.split('-');
-            const filtrados = movimientos.filter(m => {
-                const fecha = new Date(m.fecha);
-                return fecha.getFullYear() == anio && (fecha.getMonth() + 1) == parseInt(mes);
-            });
-            let data = [['Fecha', 'Tipo', 'Tarjeta', 'Matrícula', 'Responsable', 'Combustible', 'Comprobante', 'Litros', 'Importe MN']];
+            if (!periodo) return mostrarMensaje('Seleccione mes', 'error', 'mensaje');
+            const filtrados = movimientos.filter(m => m.mesMovimiento === periodo);
+            let data = [['Fecha','Tipo','Tarjeta','Matrícula','Responsable','Combustible','Comprobante','Litros','Importe($)']];
             filtrados.forEach(m => {
-                const tarjeta = tarjetas.find(t => t.id === m.tarjetaId);
-                if (tarjeta) {
-                    data.push([new Date(m.fecha).toLocaleString(), m.tipoMovimiento, tarjeta.codigo, tarjeta.matricula, tarjeta.responsable, tarjeta.tipo, m.comprobante || '-', m.litros.toFixed(2), (m.litros * PRECIOS[tarjeta.tipo]).toFixed(2)]);
-                }
+                const t = tarjetas.find(t => t.id === m.tarjetaId);
+                if (t) data.push([new Date(m.fecha).toLocaleString(), m.tipoMovimiento, t.codigo, t.matricula, t.responsable, t.tipo, m.comprobante, m.litros.toFixed(2), (m.litros * PRECIOS[t.tipo]).toFixed(2)]);
             });
             exportarCSV(data, `Movimientos_${periodo}`);
-            mostrarMensaje('Exportación completada', 'success', 'mensaje');
         };
 
         function exportarCSV(data, filename) {
-            let csv = data.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+            let csv = data.map(row => row.map(c => `"${c}"`).join(',')).join('\n');
             const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
@@ -1030,13 +1086,11 @@
         }
 
         window.exportarRespaldo = function() {
-            const data = { tarjetas, movimientos, liberaciones };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify({ tarjetas, movimientos, liberaciones }, null, 2)], { type: 'application/json' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = `respaldo_combustible_${new Date().toISOString().slice(0,19)}.json`;
+            link.download = `respaldo_${new Date().toISOString().slice(0,19)}.json`;
             link.click();
-            mostrarMensaje('Respaldo exportado', 'success', 'mensaje');
         };
 
         window.importarDatos = function() {
@@ -1044,7 +1098,6 @@
             input.type = 'file';
             input.accept = 'application/json';
             input.onchange = (e) => {
-                const file = e.target.files[0];
                 const reader = new FileReader();
                 reader.onload = (ev) => {
                     try {
@@ -1054,11 +1107,9 @@
                         liberaciones = data.liberaciones || [];
                         actualizarTodo();
                         mostrarMensaje('Importación exitosa', 'success', 'mensaje');
-                    } catch (err) {
-                        mostrarMensaje('Error al importar', 'error', 'mensaje');
-                    }
+                    } catch (err) { mostrarMensaje('Error al importar', 'error', 'mensaje'); }
                 };
-                reader.readAsText(file);
+                reader.readAsText(e.target.files[0]);
             };
             input.click();
         };
@@ -1073,14 +1124,84 @@
             }
         }
 
+        // ========== LOGIN ==========
+        function iniciarSesion() {
+            const user = document.getElementById('loginUser').value;
+            const pass = document.getElementById('loginPass').value;
+            if (user === usuarioActual.nombre && pass === usuarioActual.password) {
+                document.getElementById('loginOverlay').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                cargarDatos();
+            } else {
+                document.getElementById('loginError').innerText = 'Usuario o contraseña incorrectos';
+            }
+        }
+
+        function cerrarSesion() {
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            document.getElementById('loginError').innerText = '';
+        }
+
+        function cambiarPassword() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h3>Cambiar Contraseña</h3>
+                    <label>Contraseña Actual</label>
+                    <input type="password" id="passActual" style="width:100%; margin:10px 0;">
+                    <label>Nueva Contraseña</label>
+                    <input type="password" id="passNueva" style="width:100%; margin:10px 0;">
+                    <label>Confirmar Nueva</label>
+                    <input type="password" id="passConfirm" style="width:100%; margin:10px 0;">
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button onclick="confirmarCambioPassword()" class="btn-success">Guardar</button>
+                        <button onclick="cerrarModal()" class="btn-secondary">Cancelar</button>
+                    </div>
+                    <div id="passMsg" style="margin-top:10px; color:red;"></div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            window.modalActual = modal;
+        }
+
+        window.confirmarCambioPassword = function() {
+            const actual = document.getElementById('passActual')?.value;
+            const nueva = document.getElementById('passNueva')?.value;
+            const confirm = document.getElementById('passConfirm')?.value;
+            if (actual !== usuarioActual.password) {
+                document.getElementById('passMsg').innerText = 'Contraseña actual incorrecta';
+                return;
+            }
+            if (nueva.length < 6) {
+                document.getElementById('passMsg').innerText = 'La nueva contraseña debe tener al menos 6 caracteres';
+                return;
+            }
+            if (nueva !== confirm) {
+                document.getElementById('passMsg').innerText = 'Las contraseñas nuevas no coinciden';
+                return;
+            }
+            usuarioActual.password = nueva;
+            localStorage.setItem('usuarioDPT', JSON.stringify(usuarioActual));
+            alert('Contraseña cambiada exitosamente');
+            cerrarModal();
+        };
+
+        window.cerrarModal = function() {
+            if (window.modalActual) window.modalActual.remove();
+        };
+
+        window.cambiarMes = cambiarMes;
+        window.irAMesEspecifico = irAMesEspecifico;
         window.showTab = function(tab) {
             document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
             document.getElementById(tab).classList.add('active');
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
         };
-
-        cargarDatos();
     </script>
 </body>
 </html>
